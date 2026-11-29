@@ -12,18 +12,17 @@
     <section class="panel article">
       <h1>写反馈</h1>
       <p>遇到了问题，或者有想玩的功能？可以在这里告诉我。</p>
-      <!-- Netlify 在部署时读取下面的静态表单。后台表单名称为 feedback。 -->
-      <form class="feedback-form" name="feedback" method="post" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="feedback">
-        <label hidden>请留空<input name="bot-field" tabindex="-1" autocomplete="off"></label>
+      <!-- 【可改】action 末尾是接收反馈的邮箱，更换后需要重新验证。 -->
+      <form class="feedback-form" name="feedback" method="post" action="https://formsubmit.co/fwaus@qq.com">
+        <input type="hidden" name="_subject" value="个人网站收到新反馈">
+        <label hidden>请留空<input name="_honey" tabindex="-1" autocomplete="off"></label>
         <label>反馈内容<textarea name="message" required maxlength="4000" rows="6"></textarea></label>
         <label>联系方式（选填）<input name="contact" maxlength="160" placeholder="如果希望收到回复，可以留下邮箱"></label>
         <button class="btn" type="submit">发送反馈</button>
-        <p id="feedback-status" role="status"></p>
+        <small>提交后会前往 FormSubmit 完成验证，反馈将通过邮件发给站长。</small>
       </form>
     </section>
   </main>
   <script src="js/main.js"></script>
-  <script src="js/feedback.js"></script>
 </body>
 </html>
