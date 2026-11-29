@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+<!-- config.js 必须在 main.js 之前加载 -->
+<script src="js/config.js"></script>
+<title>归档</title></head>
+<!-- ==========================================================================
+     archive.html —— 归档页：按日期从新到旧列出所有文章（自动生成，不需要修改）
+     ========================================================================== -->
+<body>
+<div class="container narrow">
+  <div class="panel fade">
+    <h2 class="section-title">归档</h2>
+    <ul class="timeline" id="tl"></ul>
+  </div>
+</div>
+<script src="js/main.js"></script>
+<script>
+  document.getElementById('tl').innerHTML = [...POSTS]
+    .sort((a, b) => b.date.localeCompare(a.date))   // 按日期倒序
+    .map(p => `<li><time>${p.date}</time><a href="${postUrl(p)}">${p.title}</a></li>`)
+    .join('');
+</script>
+</body></html>

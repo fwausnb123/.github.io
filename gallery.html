@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+<!-- config.js 必须在 main.js 之前加载 -->
+<script src="js/config.js"></script>
+<title>相册</title></head>
+<!-- ==========================================================================
+     gallery.html —— 相册页：瀑布流排列，点击图片放大
+     图片在 config.js 的 GALLERY 里登记，这个文件不需要修改。
+     ========================================================================== -->
+<body>
+<div class="container">
+  <h2 class="section-title">相册</h2>   <!-- 【可改】页面标题 -->
+  <div class="gallery fade" id="g"></div>
+</div>
+<!-- 放大层：点击任意位置关闭 -->
+<div class="lightbox" id="lb" onclick="this.classList.remove('show')"><img id="lbi" alt=""></div>
+<script src="js/main.js"></script>
+<script>
+  document.getElementById('g').innerHTML = GALLERY.map(i => `
+    <figure onclick="lbi.src='${i.src}'; lb.classList.add('show')">
+      <img src="${i.src}" loading="lazy" alt="${i.caption}">
+      <figcaption>${i.caption}</figcaption>
+    </figure>`).join('');
+</script>
+</body></html>

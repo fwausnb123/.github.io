@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     category.html —— 功能分区页（所有分区共用这一个页面，不需要修改）
+     地址形如 category.html?c=game，c 是 config.js 里 CATEGORIES 的 id。
+     页面会列出 FEATURES 里所有 cat 等于这个 id 的功能。
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分区</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <section class="block">
+    <div class="block-head">
+      <div>
+        <p class="mono"><a href="index.html">首页</a> / <span id="crumb"></span></p>
+        <h2 id="title"></h2>
+        <p class="lead" id="desc"></p>
+      </div>
+    </div>
+    <div class="fcards" id="list"></div>
+  </section>
+</main>
+<script src="js/main.js"></script>
+<script>
+  const id = new URLSearchParams(location.search).get('c');   // 地址里的分区 id
+  const cat = CATEGORIES.find(c => c.id === id);
+  if (!cat) {
+    document.getElementById('title').textContent = '没有这个分区';
+  } else {
+    document.title = cat.name;
+    document.getElementById('crumb').textContent = cat.name;
+    document.getElementById('title').textContent = cat.name;
+    document.getElementById('desc').textContent = cat.desc;
+    const items = FEATURES.filter(f => f.cat === id).sort((a, b) => b.date.localeCompare(a.date));
+    document.getElementById('list').innerHTML = items.map(featureCard).join('')
+      || '<p class="empty">这个分区还没有内容，敬请期待</p>';
+  }
+</script>
+</body>
+</html>

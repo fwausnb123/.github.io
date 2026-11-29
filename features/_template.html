@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     features/_template.html —— 功能页模板（小测试、小工具用）
+     --------------------------------------------------------------------------
+     用法：
+       1. 复制这个文件，改个名字（例如 quiz.html），放在 features/ 文件夹里；
+       2. 在下面“你的内容写在这里”区域写 HTML；
+          需要写脚本就写在底部的 <script> 里，需要样式就写在 <style> 里；
+       3. 到 js/config.js 的 FEATURES 里加一行，首页功能区就会出现入口。
+
+     这个页面已经套用了博客的导航栏、页脚、深色模式和配色，
+     可以直接使用 style.css 里的 .panel / .btn / .section-title 等样式。
+     注意：因为本文件在 features/ 子文件夹里，引用根目录文件要加 ../
+     ========================================================================== -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>功能页标题</title>  <!-- 【可改】标签页标题 -->
+  <base href="../">          <!-- 让页面里的相对路径都从博客根目录算起（导航栏链接才正确） -->
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <style>
+    /* 这个页面自己的样式写在这里 */
+  </style>
+</head>
+<body>
+  <div class="container narrow">
+    <div class="panel fade">
+      <h2 class="section-title">功能页标题</h2>  <!-- 【可改】页面大标题 -->
+
+      <!-- ======== 你的内容写在这里 ======== -->
+      <p>在这里写你的小测试、小工具……</p>
+      <!-- ================================== -->
+
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // 这个页面自己的脚本写在这里
+  </script>
+</body>
+</html>

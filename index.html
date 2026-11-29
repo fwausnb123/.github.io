@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地灵殿原子能有限公司</title>  <!-- 【可改】浏览器标签页标题 -->
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+</head>
+<body class="home">
+
+<main class="wrap">
+
+  <section class="desk" aria-labelledby="headline">
+    <div class="desk-intro">
+      <span class="tag-line" id="label"></span>
+      <h1 class="headline" id="headline"></h1>
+      <p id="slogan"></p>
+      <label class="search">
+        <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="search" aria-label="搜索功能" placeholder="搜索功能，例如：测试"><kbd>/</kbd>
+      </label>
+      <a class="browse" href="#sections">向下浏览 ↓</a>
+    </div>
+    <!-- 【可改】右侧资料卡从 config.js 的 SITE 读取。头像缺失时显示作者名字的首字。 -->
+    <aside class="profile" aria-labelledby="author">
+      <div class="portrait"><span id="initial" aria-hidden="true"></span><img id="avatar" alt="" hidden></div>
+      <h2 id="author"></h2><small id="role"></small>
+      <p id="bio"></p><div id="social"></div>
+    </aside>
+  </section>
+  <!-- 【可改】每个 chapter 是一章，编号按页面顺序自动生成。保留 id 供脚本定位。 -->
+  <section class="chapter" id="sections">
+    <div class="block-head"><h2>功能分区</h2></div>
+    <nav class="departments" id="cats" aria-label="功能分区"></nav>
+  </section>
+  <section class="chapter" id="all">
+    <div class="block-head">
+      <h2>全部功能 <sup id="feature-count"></sup></h2>   <!-- 【可改】栏目标题 -->
+      <!-- 分区筛选按钮（自动生成） -->
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="fcards" id="features"></div>
+  </section>
+
+  <!-- ======================= 文章（默认展开） =======================
+       想默认折叠：删掉下方开始标签里的 open -->
+  <section class="chapter">
+    <details class="fold" open>
+      <summary><h2>文章 <sup id="post-count"></sup></h2><span class="fold-btn">收起</span></summary>  <!-- 【可改】 -->
+      <ul class="post-list" id="posts"></ul>
+    </details>
+  </section>
+  <div id="stats" aria-label="站点统计"></div>
+  <div class="marquee" id="marquee"></div>
+</main>
+
+<!-- 脚本顺序不要变 -->
+<script src="js/main.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

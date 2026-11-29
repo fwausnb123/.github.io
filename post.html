@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+<!-- config.js 必须在 main.js 之前加载 -->
+<script src="js/config.js"></script>
+<title>文章</title>
+<!-- marked：把 Markdown 转成网页的第三方库（需要联网加载） -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script></head>
+<!-- ==========================================================================
+     post.html —— 文章详情页（所有文章共用这一个页面，不需要修改）
+     原理：地址形如 post.html?p=hello-world.md，脚本读取 p 参数，
+           到 posts/ 文件夹取对应的 .md 文件，转换后显示。
+           标题、日期、分类来自 config.js 的 POSTS。
+     ========================================================================== -->
+<body>
+<div class="container narrow"><article class="panel article fade" id="art">加载中...</article></div>
+<script src="js/main.js"></script>
+<script>
+  const file = new URLSearchParams(location.search).get('p');  // 地址里的文件名
+  const meta = POSTS.find(p => p.file === file);               // 在 POSTS 里找到这篇文章的信息
+  const art = document.getElementById('art');
+  if (!meta) {
+    art.innerHTML = '<h2>文章不存在</h2><p><a href="index.html">返回首页</a></p>';
+  } else {
+    fetch('posts/' + file)
+      .then(r => { if (!r.ok) throw 0; return r.text(); })
+      .then(md => {
+        document.title = meta.title;
+        art.innerHTML =
+          `<h1>${meta.title}</h1><div class="meta">${meta.date}　·　${meta.tags.join(' / ')}</div>`
+          + marked.parse(md);
+      })
+      .catch(() => art.innerHTML = '<h2>文章加载失败</h2><p>请确认 posts/ 里有这个文件，并且是用本地服务器打开的网页。</p>');
+  }
+</script>
+</body></html>
