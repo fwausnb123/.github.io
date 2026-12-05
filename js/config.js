@@ -47,7 +47,7 @@ const SITE = {
              （图标在 js/main.js 的 ICONS 里，可以自己加）
    -------------------------------------------------------------------------- */
 const CATEGORIES = [
-  { id: "game",  name: "小游戏", desc: "开发中...", icon: "game"  },
+  { id: "game",  name: "小游戏", desc: "点开就能玩的小游戏。", icon: "game"  },
   { id: "quiz",  name: "小测试", desc: "性格、趣味问答之类的小测试",       icon: "quiz"  },
   { id: "music", name: "音乐",   desc: "小博客，点击即听",           icon: "music" },
   { id: "tool",  name: "工具",   desc: "开发中...",               icon: "tool"  },
@@ -67,6 +67,7 @@ const CATEGORIES = [
      hot   —— 写 true 会显示“推荐”角标并排在最前（可省略）
    -------------------------------------------------------------------------- */
 const FEATURES = [
+  { name: "合成zun绘巅峰", desc: "投下角色，让相同的角色相碰，挑战最高合成等级。", url: "合成zun绘巅峰/index.html", cat: "game", date: "2026-12-06", cover: "合成zun绘巅峰/assets/satori.png" },
   { name: "歌曲播放器", desc: "i7tv",           url: "music/index.html",        cat: "music", date: "2026-11-29", cover: "music/assets/cover1-400.jpg", hot: false },
   { name: "开发中",     desc: "滚木", url: "features/_template.html", cat: "quiz",  date: "2026-11-28", cover: "" },
 ];
