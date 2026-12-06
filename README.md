@@ -2,7 +2,7 @@
 
 这是一个开源个人网站
 
-地址
+地址https://fwausnb123.github.io/.github.io/
 
 大部分由gpt,claude辅助完成
 
