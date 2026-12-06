@@ -89,16 +89,8 @@ window.Physics = (function() {
             }
         }
 
-        let scoreDelta = 0;
-        let merged = false;
-        const removeSet = new Set();
-        const newFruits = [];
-
-        outer:
         for (let i = 0; i < list.length; i++) {
-            if (removeSet.has(i)) continue;
             for (let j = i + 1; j < list.length; j++) {
-                if (removeSet.has(j)) continue;
                 const a = list[i], b = list[j];
 
                 if (a.level === b.level && a.level < RADII.length - 1) {
@@ -110,7 +102,7 @@ window.Physics = (function() {
                         const newLevel = a.level + 1;
                         const newRadius = RADII[newLevel];
 
-                        newFruits.push({
+                        const combined = {
                             x: (a.x + b.x) / 2,
                             y: (a.y + b.y) / 2,
                             vx: (a.vx + b.vx) * 0.3,
@@ -118,25 +110,17 @@ window.Physics = (function() {
                             r: newRadius,
                             level: newLevel,
                             color: COLORS[newLevel]
-                        });
-
-                        scoreDelta += (newLevel + 1) * 2;
-                        removeSet.add(i);
-                        removeSet.add(j);
-                        merged = true;
-                        break outer; 
+                        };
+                        list.splice(j, 1);
+                        list.splice(i, 1);
+                        list.push(combined);
+                        return { fruits: list, scoreDelta: (newLevel + 1) * 2, mergedLevel: newLevel };
                     }
                 }
             }
         }
 
-        const resultFruits = list.filter((_, idx) => !removeSet.has(idx)).concat(newFruits);
-
-        return {
-            fruits: resultFruits,
-            scoreDelta,
-            merged
-        };
+        return { fruits: list, scoreDelta: 0, mergedLevel: null };
     }
 
     function isGameOver(fruits, dangerY = 50) {

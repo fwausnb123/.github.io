@@ -1,4 +1,4 @@
-const { W, H, RADII, IMAGE_PATHS } = window.GAME_CONFIG;
+const { W, H, RADII, IMAGE_PATHS, WIN_LEVEL, WIN_TARGET } = window.GAME_CONFIG;
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const scoreDisplay = document.getElementById('scoreDisplay');
@@ -8,7 +8,7 @@ const fruitImages = IMAGE_PATHS.map(src => {
     return img;
 });
 const dangerY = 70;
-let fruits, currentFruit, score, cooldown, dangerFrames, gameOver;
+let fruits, currentFruit, score, cooldown, dangerFrames, state, targetCount;
 
 function drawFruit(f) {
     const img = fruitImages[f.level];
@@ -42,7 +42,8 @@ function resetGame() {
     currentFruit = nextFruit(W / 2);
     score = cooldown = dangerFrames = 0;
     scoreDisplay.textContent = score;
-    gameOver = false;
+    state = 'playing';
+    targetCount = 0;
 }
 
 function aim(event) {
@@ -60,7 +61,7 @@ canvas.addEventListener('pointermove', event => {
     if (event.isPrimary) aim(event);
 });
 canvas.addEventListener('pointerup', event => {
-    if (!canvas.hasPointerCapture(event.pointerId) || gameOver || cooldown) return;
+    if (!canvas.hasPointerCapture(event.pointerId) || state !== 'playing' || cooldown) return;
     aim(event);
     fruits.push(currentFruit);
     currentFruit = nextFruit(currentFruit.x);
@@ -69,16 +70,20 @@ canvas.addEventListener('pointerup', event => {
 document.getElementById('restartBtn').addEventListener('click', resetGame);
 
 function update() {
-    if (gameOver) return;
+    if (state !== 'playing') return;
     const result = Physics.update(fruits);
     fruits = result.fruits;
     if (result.scoreDelta) {
         score += result.scoreDelta;
         scoreDisplay.textContent = score;
     }
+    if (result.mergedLevel === WIN_LEVEL && ++targetCount >= WIN_TARGET) {
+        state = 'won';
+        return;
+    }
     cooldown = Math.max(0, cooldown - 1);
     dangerFrames = Physics.isGameOver(fruits, dangerY) ? dangerFrames + 1 : 0;
-    gameOver = dangerFrames >= 90;
+    if (dangerFrames >= 90) state = 'lost';
 }
 
 function draw() {
@@ -90,7 +95,7 @@ function draw() {
     ctx.lineTo(W, dangerY);
     ctx.stroke();
     for (const fruit of fruits) drawFruit(fruit);
-    if (!gameOver) {
+    if (state === 'playing') {
         if (!cooldown) drawFruit(currentFruit);
         return;
     }
@@ -99,7 +104,8 @@ function draw() {
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 32px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('游戏结束 · 得分 ' + score, W / 2, H / 2);
+    const title = state === 'won' ? '合成成功！' : '游戏结束';
+    ctx.fillText(title + ' · 得分 ' + score, W / 2, H / 2);
 }
 
 const step = 1000 / 60;
